@@ -1,4 +1,4 @@
-// Command adblocker is a Pi-hole style DNS server that blocks ad and tracker
+// Command jok is a Pi-hole style DNS server that blocks ad and tracker
 // domains and forwards everything else to an upstream resolver.
 package main
 
@@ -17,14 +17,14 @@ import (
 
 	"github.com/miekg/dns"
 
-	"adblocker/internal/auth"
-	"adblocker/internal/blocklist"
-	"adblocker/internal/dnsserver"
-	"adblocker/internal/filter"
-	"adblocker/internal/groups"
-	"adblocker/internal/querylog"
-	"adblocker/internal/sysdns"
-	"adblocker/internal/web"
+	"jok/internal/auth"
+	"jok/internal/blocklist"
+	"jok/internal/dnsserver"
+	"jok/internal/filter"
+	"jok/internal/groups"
+	"jok/internal/querylog"
+	"jok/internal/sysdns"
+	"jok/internal/web"
 )
 
 // listFlag collects repeated -blocklist flags (comma-separated also works).
@@ -49,7 +49,7 @@ func main() {
 	allowPath := flag.String("allowlist", "allowlist.txt", "file holding always-allowed sites (edited from the web interface)")
 	groupsPath := flag.String("groups", "groups.json", "file holding block group choices (edited from the web interface)")
 	webAddr := flag.String("web", ":8080", `address for the web interface; "" turns it off`)
-	password := flag.String("password", os.Getenv("ADBLOCKER_PASSWORD"), "set the web interface password at every start (default: $ADBLOCKER_PASSWORD); leave unset to change it from Settings")
+	password := flag.String("password", envPassword(), "set the web interface password at every start (default: $JOK_PASSWORD); leave unset to change it from Settings")
 	passwordFile := flag.String("password-file", "admin-password.txt", "where the first, generated web password is shown until it is changed")
 	authPath := flag.String("auth", "auth.json", "file holding the web password's hash")
 	flag.Parse()
@@ -123,7 +123,7 @@ func main() {
 		case generated != "":
 			logger.Printf("web password: %s (also in %s until you change it in Settings)", generated, *passwordFile)
 		case *password != "":
-			logger.Printf("web password: set by -password / $ADBLOCKER_PASSWORD")
+			logger.Printf("web password: set by -password / $JOK_PASSWORD")
 		default:
 			logger.Printf("web password: the one you chose (forgot it? log in with the master password)")
 		}
@@ -145,7 +145,7 @@ func main() {
 }
 
 // restoreDNS puts this computer's DNS back to automatic if it points at the
-// adblocker, which is about to stop answering.
+// JoK, which is about to stop answering.
 func restoreDNS(logger *log.Logger, c *sysdns.Controller) {
 	changed, err := c.Restore()
 	switch {
@@ -218,4 +218,13 @@ func logWebURLs(logger *log.Logger, addr string) {
 			logger.Printf("  on your phone (same Wi-Fi): http://%s", net.JoinHostPort(ipnet.IP.String(), port))
 		}
 	}
+}
+
+// envPassword returns $JOK_PASSWORD, or $ADBLOCKER_PASSWORD (the name used
+// before the rename to JoK) when that is the only one set.
+func envPassword() string {
+	if pw := os.Getenv("JOK_PASSWORD"); pw != "" {
+		return pw
+	}
+	return os.Getenv("ADBLOCKER_PASSWORD")
 }

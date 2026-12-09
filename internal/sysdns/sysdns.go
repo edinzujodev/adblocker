@@ -1,5 +1,5 @@
 // Package sysdns points the DNS settings of the computer running the
-// adblocker at the adblocker itself, so the web interface can protect this
+// JoK at JoK itself, so the web interface can protect this
 // computer with one switch. Only Windows is supported; on the Raspberry Pi
 // the router hands out the Pi as DNS server instead.
 package sysdns
@@ -16,11 +16,11 @@ var (
 	ErrNotAdmin    = errors.New("JoK must run as administrator to change this computer's DNS settings")
 )
 
-// Status describes whether this computer uses the adblocker for DNS.
+// Status describes whether this computer uses JoK for DNS.
 type Status struct {
 	Supported bool      `json:"supported"`
 	Admin     bool      `json:"admin"`
-	Enabled   bool      `json:"enabled"` // every connected adapter uses the adblocker
+	Enabled   bool      `json:"enabled"` // every connected adapter uses JoK
 	Computer  string    `json:"computer"`
 	Adapters  []Adapter `json:"adapters"` // connected adapters only
 	Message   string    `json:"message,omitempty"`
@@ -130,8 +130,8 @@ func (c *Controller) Status() (Status, error) {
 	return st, nil
 }
 
-// Set points every connected adapter at the adblocker (on), or puts every
-// adapter that uses the adblocker back to automatic DNS (off).
+// Set points every connected adapter at JoK (on), or puts every
+// adapter that uses JoK back to automatic DNS (off).
 func (c *Controller) Set(on bool) error {
 	if c.reason != "" {
 		return ErrUnsupported

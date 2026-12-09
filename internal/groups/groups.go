@@ -15,7 +15,7 @@ import (
 	"strings"
 	"sync"
 
-	"adblocker/internal/blocklist"
+	"jok/internal/blocklist"
 )
 
 const maxNameLen = 50
@@ -407,7 +407,7 @@ func (m *Manager) save() error {
 	if err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(m.path), ".adblocker-*.tmp")
+	tmp, err := os.CreateTemp(filepath.Dir(m.path), ".jok-*.tmp")
 	if err != nil {
 		return err
 	}

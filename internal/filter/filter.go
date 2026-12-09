@@ -12,7 +12,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"adblocker/internal/blocklist"
+	"jok/internal/blocklist"
 )
 
 // Reasons reported in Result.Reason.
@@ -134,14 +134,14 @@ func (f *Filter) AddAllowed(domain string) error { return f.allow.add(domain) }
 // RemoveAllowed removes domain from the allowlist.
 func (f *Filter) RemoveAllowed(domain string) error { return f.allow.remove(domain) }
 
-const customHeader = `# My blocked sites. Managed by the adblocker web interface; edits made
+const customHeader = `# My blocked sites. Managed by the JoK web interface; edits made
 # here while the server runs are overwritten. A domain also blocks its
 # subdomains, so instagram.com covers www.instagram.com. A word without a dot
 # is a keyword: instagram blocks every domain containing "instagram".
 `
 
 const allowHeader = `# Always-allowed sites. These are never blocked, even if a blocklist
-# contains them. Managed by the adblocker web interface.
+# contains them. Managed by the JoK web interface.
 `
 
 // editable is a list the user changes at runtime, persisted to a file.
@@ -209,7 +209,7 @@ func (e *editable) save() error {
 	for _, d := range e.list.Domains() {
 		b.WriteString(e.prefix + d + "\n")
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(e.path), ".adblocker-*.tmp")
+	tmp, err := os.CreateTemp(filepath.Dir(e.path), ".jok-*.tmp")
 	if err != nil {
 		return err
 	}

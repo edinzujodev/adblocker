@@ -1,4 +1,4 @@
-// Package web serves the adblocker's admin interface: a password-protected
+// Package web serves JoK's admin interface: a password-protected
 // JSON API under /api/ and the static web app that uses it.
 //
 // Clients authenticate with POST /api/login. The browser gets an HttpOnly
@@ -23,11 +23,11 @@ import (
 	"sync"
 	"time"
 
-	"adblocker/internal/auth"
-	"adblocker/internal/filter"
-	"adblocker/internal/groups"
-	"adblocker/internal/querylog"
-	"adblocker/internal/sysdns"
+	"jok/internal/auth"
+	"jok/internal/filter"
+	"jok/internal/groups"
+	"jok/internal/querylog"
+	"jok/internal/sysdns"
 )
 
 // dist is the React app built from web/ by `npm run build`.
@@ -36,7 +36,7 @@ import (
 var dist embed.FS
 
 const (
-	cookieName     = "adblocker_session"
+	cookieName     = "jok_session"
 	sessionTTL     = 30 * 24 * time.Hour
 	failedLoginLag = time.Second // slows password guessing to ~1 try/second
 	resetTTL       = 10 * time.Minute

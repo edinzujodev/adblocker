@@ -146,7 +146,7 @@ func (s *Store) save() error {
 		return nil
 	}
 	b, _ := json.MarshalIndent(saved{PasswordHash: s.hash}, "", "  ")
-	tmp, err := os.CreateTemp(filepath.Dir(s.path), ".adblocker-*.tmp")
+	tmp, err := os.CreateTemp(filepath.Dir(s.path), ".jok-*.tmp")
 	if err != nil {
 		return err
 	}

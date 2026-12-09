@@ -8,9 +8,9 @@ import (
 
 	"github.com/miekg/dns"
 
-	"adblocker/internal/blocklist"
-	"adblocker/internal/filter"
-	"adblocker/internal/querylog"
+	"jok/internal/blocklist"
+	"jok/internal/filter"
+	"jok/internal/querylog"
 )
 
 // startServer runs h on a random local UDP port and returns its address.

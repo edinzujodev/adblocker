@@ -16,7 +16,7 @@ development and on a Raspberry Pi 3 Model B+ (linux/arm64) later.
 ## Layout
 
 ```
-cmd/adblocker/         main program (flags, startup)
+cmd/jok/               main program (flags, startup)
 internal/blocklist/    hosts-format list parsing + domain matching
 internal/filter/       block decision: lists + your own blocks/allows + on/off
 internal/groups/       block groups: built-in categories and your own groups
@@ -37,7 +37,7 @@ packages/api/          TypeScript API client shared by web/ and mobile/
 ## Run
 
 ```powershell
-go run ./cmd/adblocker
+go run ./cmd/jok
 ```
 
 Defaults: listens on `127.0.0.1:53` (UDP + TCP), forwards to `1.1.1.1:53`,
@@ -55,15 +55,15 @@ Flags:
 | `-allowlist` | `allowlist.txt` | Sites that are never blocked. Edited from the web interface. |
 | `-groups` | `groups.json` | Which categories are on, and your own block groups. Edited from the web interface. |
 | `-web` | `:8080` | Web interface address. `:8080` is reachable from your phone; `""` turns it off. |
-| `-password` | `$ADBLOCKER_PASSWORD` | Sets the web password at every start. Leave it unset so the password can be changed in Settings. |
+| `-password` | `$JOK_PASSWORD` | Sets the web password at every start. Leave it unset so the password can be changed in Settings. |
 | `-password-file` | `admin-password.txt` | Where the first, generated password is shown. Deleted once the password is changed. |
 | `-auth` | `auth.json` | Holds the web password's hash (never the password itself). |
 
 Examples:
 
 ```powershell
-go run ./cmd/adblocker -listen 127.0.0.1:15353
-go run ./cmd/adblocker -blocklist my-hosts.txt -blocklist https://example.org/hosts
+go run ./cmd/jok -listen 127.0.0.1:15353
+go run ./cmd/jok -blocklist my-hosts.txt -blocklist https://example.org/hosts
 ```
 
 Every query is logged as `BLOCKED` or `ALLOWED` with client IP, type and name.
@@ -129,8 +129,8 @@ time; allow it on **private** networks, or your phone can't connect. Because
 binary instead so the firewall rule sticks:
 
 ```powershell
-go build -o bin/adblocker.exe ./cmd/adblocker
-.\bin\adblocker.exe
+go build -o bin/jok.exe ./cmd/jok
+.\bin\jok.exe
 ```
 
 ### Changing the web interface
@@ -158,7 +158,7 @@ When done, `npm run build` writes the production build to
 
   ```powershell
   go run ./cmd/masterpw          # asks for it twice, writes internal/auth/keys/master.hash
-  go build -o bin/adblocker.exe ./cmd/adblocker
+  go build -o bin/jok.exe ./cmd/jok
   ```
 
   `master.hash` holds only a hash and is git-ignored, so it is never
@@ -216,11 +216,11 @@ go test ./...
 ## Build for Raspberry Pi (linux/arm64)
 
 ```powershell
-$env:GOOS="linux"; $env:GOARCH="arm64"; go build -o bin/adblocker-linux-arm64 ./cmd/adblocker
+$env:GOOS="linux"; $env:GOARCH="arm64"; go build -o bin/jok-linux-arm64 ./cmd/jok
 Remove-Item Env:GOOS, Env:GOARCH
 ```
 
-(bash: `GOOS=linux GOARCH=arm64 go build -o bin/adblocker-linux-arm64 ./cmd/adblocker`)
+(bash: `GOOS=linux GOARCH=arm64 go build -o bin/jok-linux-arm64 ./cmd/jok`)
 
 ## Use it as this PC's DNS (Windows)
 
@@ -239,7 +239,7 @@ Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
 Clear-DnsClientCache
 ```
 
-While the PC points at `127.0.0.1`, the adblocker must be running, or name
+While the PC points at `127.0.0.1`, JoK must be running, or name
 resolution stops. Browsers with "secure DNS" (DNS-over-HTTPS) enabled skip
 it, so turn that off in the browser to see blocking.
 

@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // The production build goes into the Go web package, which embeds it into
-// adblocker.exe. During `npm run dev`, API calls go to a running server.
+// jok.exe. During `npm run dev`, API calls go to a running server.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {

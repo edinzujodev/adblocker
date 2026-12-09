@@ -2,8 +2,8 @@
 /bin/
 /dist/
 *.exe
-/adblocker
-/adblocker-*
+/jok
+/jok-*
 
 # Test / coverage
 *.test

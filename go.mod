@@ -1,4 +1,4 @@
-module adblocker
+module jok
 
 go 1.27.0
 

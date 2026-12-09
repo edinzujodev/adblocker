@@ -9,9 +9,9 @@ import (
 
 	"github.com/miekg/dns"
 
-	"adblocker/internal/blocklist"
-	"adblocker/internal/filter"
-	"adblocker/internal/querylog"
+	"jok/internal/blocklist"
+	"jok/internal/filter"
+	"jok/internal/querylog"
 )
 
 // blockedTTL is the TTL (seconds) on answers for blocked domains.

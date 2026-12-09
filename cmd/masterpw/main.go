@@ -16,7 +16,7 @@ import (
 
 	"golang.org/x/term"
 
-	"adblocker/internal/auth"
+	"jok/internal/auth"
 )
 
 const target = "internal/auth/keys/master.hash" // git-ignored: never committed
@@ -44,7 +44,7 @@ func main() {
 		fail(err.Error())
 	}
 	fmt.Printf("Saved the master password's hash to %s.\n", target)
-	fmt.Println("Rebuild JoK to use it:  go build -o bin/adblocker.exe ./cmd/adblocker")
+	fmt.Println("Rebuild JoK to use it:  go build -o bin/jok.exe ./cmd/jok")
 	fmt.Println("Keep the password itself somewhere safe; it can't be recovered from the hash.")
 }
 

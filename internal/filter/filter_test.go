@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"adblocker/internal/blocklist"
+	"jok/internal/blocklist"
 )
 
 func newFilter(t *testing.T) (*Filter, string, string) {

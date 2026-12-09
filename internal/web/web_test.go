@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"adblocker/internal/auth"
-	"adblocker/internal/blocklist"
-	"adblocker/internal/filter"
-	"adblocker/internal/groups"
-	"adblocker/internal/querylog"
+	"jok/internal/auth"
+	"jok/internal/blocklist"
+	"jok/internal/filter"
+	"jok/internal/groups"
+	"jok/internal/querylog"
 )
 
 func newTestServer(t *testing.T) (*httptest.Server, *filter.Filter) {
